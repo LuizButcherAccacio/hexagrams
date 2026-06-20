@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            text-align: center;
+        }
+
+        .chines {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .hexagrama-visual {
+            margin: 30px auto;
+            width: 140px;
+        }
+
+        .yang {
+            width: 140px;
+            height: 10px;
+            background-color: black;
+            margin: 12px 0;
+        }
+
+        .yin {
+            width: 140px;
+            display: flex;
+            justify-content: space-between;
+            margin: 12px 0;
+        }
+
+        .yin span {
+            width: 60px;
+            height: 10px;
+            background-color: black;
+        }
+
+        section {
+            margin-top: 30px;
+        }
+
+        .botao {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Seu Hexagrama</h1>
+
+    <h2>
+        {{ hexagrama.numero }} - {{ hexagrama.nome }}
+    </h2>
+
+    {% if hexagrama.chines %}
+        <div class="chines">
+            {{ hexagrama.chines }}
+
+            {% if hexagrama.pinyin %}
+                <br>
+                <small>{{ hexagrama.pinyin }}</small>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {% if hexagrama.linhas %}
+        <div class="hexagrama-visual">
+
+            {% for linha in hexagrama.linhas | reverse %}
+
+                {% if linha == 1 %}
+                    <div class="yang"></div>
+
+                {% else %}
+                    <div class="yin">
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+    {% endif %}
+
+    <section>
+        <h3>Julgamento</h3>
+
+        <p>
+            {{ hexagrama.julgamento }}
+        </p>
+    </section>
+
+    <section>
+        <h3>Imagem</h3>
+
+        <p>
+            {{ hexagrama.imagem }}
+        </p>
+    </section>
+
+    <section>
+        <h3>Interpretação</h3>
+
+        <p>
+            {{ hexagrama.descricao }}
+        </p>
+    </section>
+
+    <div class="botao">
+        <a href="/">
+            <button>Voltar</button>
+        </a>
+    </div>
+
+</body>
+</html>
